@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>ArbScope Pro V2</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">A</div><div><b>ARBSCOPE <i>PRO</i></b><small>SPOT ARBITRAGE TERMINAL · V2</small></div></div>
+  <div class="status"><span id="dot"></span><span id="connection">OFFLINE</span></div>
+</header>
+<main>
+<section class="intro">
+  <div><div class="eyebrow">MARKET INTELLIGENCE</div><h1>Spot the gap.<br><em>Check the numbers.</em></h1>
+  <p>Compare public USDT spot prices across Binance, MEXC and Bitget.</p></div>
+  <button id="scan" class="primary">↻ Scan markets</button>
+</section>
+<section class="stats">
+  <article><small>OPPORTUNITIES</small><strong id="count">—</strong><span>Above your filter</span></article>
+  <article><small>BEST NET SPREAD</small><strong id="best">—</strong><span>After estimated fees</span></article>
+  <article><small>MARKETS CHECKED</small><strong id="markets">—</strong><span>Across online exchanges</span></article>
+</section>
+<section class="panel">
+  <div class="panelhead"><div><h2>Arbitrage opportunities</h2><p>Sorted by estimated net spread</p></div><span class="pill">SCANNER ONLY</span></div>
+  <div class="controls">
+    <label>Minimum net spread<select id="minimum"><option value="100">100 bps</option><option value="150">150 bps</option><option value="200">200 bps</option><option value="300">300 bps</option><option value="500">500 bps</option></select></label>
+    <label>Auto refresh<select id="refresh"><option value="0">Off</option><option value="30000">30 sec</option><option value="60000">60 sec</option></select></label>
+  </div>
+  <div id="message" class="message">Tap Scan markets to load public market data.</div>
+  <div class="tablewrap"><table><thead><tr><th>PAIR</th><th>BUY</th><th>SELL</th><th>BUY PRICE</th><th>SELL PRICE</th><th>NET BPS</th><th>PROFIT*</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Waiting for scan…</td></tr></tbody></table></div>
+  <div class="foot"><span id="updated">Not scanned yet</span><button id="csv" class="secondary">Export CSV</button></div>
+</section>
+<section class="lower">
+ <div class="panel"><h2>Exchange status</h2><div id="exchanges" class="exchanges"><span>Binance · pending</span><span>MEXC · pending</span><span>Bitget · pending</span></div></div>
+ <div class="panel"><h2>Telegram alerts</h2><p class="muted">Test your bot after adding its credentials in Vercel settings.</p><button id="telegram" class="secondary">Test Telegram</button><p id="tgmsg" class="muted"></p></div>
+</section>
+<p class="disclaimer">*Estimated profit uses your configured quote budget and estimated taker fees only. It is not guaranteed profit. The current scanner compares top-of-book ticker quotes; it does not verify full executable depth, withdrawal status, transfer fees, network delays or your account fee tier. Confirm all costs and available balances independently. No orders or withdrawals are placed.</p>
+</main>
+<footer>ARBSCOPE PRO V2 · PUBLIC MARKET DATA · NO AUTO-TRADING</footer>
+<script src="/app.js"></script>
+</body></html>
