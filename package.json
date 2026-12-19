@@ -1,0 +1,7 @@
+{
+  "name": "arbscope-pro-v2",
+  "version": "2.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node -e \"console.log('Deploy this project to Vercel')\"" }
+}
